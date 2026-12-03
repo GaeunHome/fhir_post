@@ -27,7 +27,9 @@
 
 ```
 fhir_post/
-├── test.py         # FHIR 資料傳送主程式
+├── src/
+│   └── post_patient.py   # 將表單資料轉成 FHIR Patient 並傳送
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
@@ -35,5 +37,8 @@ fhir_post/
 ## 執行方式
 
 ```bash
-python test.py
+pip install -r requirements.txt
+python src/post_patient.py
 ```
+
+> 程式會把範例資料傳到 HAPI FHIR 公用測試伺服器，傳送的資料任何人都看得到，請勿放入真實個資。
