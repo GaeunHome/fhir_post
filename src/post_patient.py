@@ -11,7 +11,7 @@ def convert_to_fhir(data):
         "name": [
             {
                 "family": data["lastName"],
-                "given": data["firstName"]
+                "given": [data["firstName"]]  # FHIR R4 的 HumanName.given 是字串陣列
             }
         ],
         "gender": data["gender"],
@@ -40,7 +40,7 @@ def convert_to_fhir(data):
                 ],
                 "name": {
                     "family": data["contactLastName"],
-                    "given": data["contactFirstName"],
+                    "given": [data["contactFirstName"]],
                     "text": data["contactFullName"]
                 },
                 "telecom": [

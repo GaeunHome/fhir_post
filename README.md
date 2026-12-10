@@ -35,10 +35,10 @@ HAPI FHIR 伺服器 ──▶ 201 Created
 | 表單欄位 | FHIR Patient 欄位 |
 |----------|-------------------|
 | `identifier` | `identifier[0].value` |
-| `lastName` / `firstName` | `name[0].family` / `name[0].given` |
+| `lastName` / `firstName` | `name[0].family` / `name[0].given[0]`（`given` 是字串陣列） |
 | `gender`、`birthDate` | `gender`、`birthDate` |
 | `addressLine`、`city`、`state`、`postalCode` | `address[0]`（`use: home`） |
-| `contactLastName`、`contactFirstName`、`contactFullName` | `contact[0].name` |
+| `contactLastName`、`contactFirstName`、`contactFullName` | `contact[0].name` 的 `family`、`given[0]`、`text` |
 | `contactPhone` | `contact[0].telecom[0]`（`system: phone`） |
 
 緊急聯絡人的關係使用 HL7 代碼表 `v2-0131` 的 `C`（Emergency contact）。
